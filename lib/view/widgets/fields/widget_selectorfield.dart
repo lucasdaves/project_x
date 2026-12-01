@@ -66,7 +66,7 @@ class _WidgetSelectorFieldState extends State<WidgetSelectorField> {
             children: [
               DropdownButtonFormField<String>(
                 key: dropdownButtonKey,
-                value: widget.model.controller.text.isNotEmpty
+                initialValue: widget.model.controller.text.isNotEmpty
                     ? widget.model.controller.text
                     : null,
                 isDense: true,

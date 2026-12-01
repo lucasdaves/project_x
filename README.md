@@ -1,25 +1,23 @@
 # ProjectX
 
-The final project for UNIFEI - Universidade Federal de Itajubá as a conclusion to Computer Engineering.
+Aplicativo Flutter de gestão de projetos, clientes, fluxos de trabalho e finanças, originalmente desenvolvido como trabalho de conclusão de Engenharia da Computação na UNIFEI. Autor: Lucas Daves de Melo Gonçalves.
 
-## Author
-Lucas Daves de Melo Gonçalves
+## Situação
 
-## Overview
+O aplicativo está em planejamento de modernização. O código atual contém telas e serviços legados; capacidades descritas em planos e imagens são propostas, não garantia de funcionamento. O alvo é Android, iOS e Web/PWA, preservando dados locais e oferecendo backup sob controle do usuário.
 
-ProjectX is an administrative facilitator designed for self-employed professionals, such as architects, who seek more efficient management of their work, especially in environments less familiar with technology. Unlike platforms like Trello, ProjectX offers comprehensive features that go beyond mere workflow tracking.
+- [Mapa da documentação](docs/README.md)
+- [Plano de modernização](tasks/plan.md) e [tarefas](tasks/todo.md)
+- [Guia de implementação e handoff](docs/specs/modernizacao/README.md)
+- [Planejamento de backup](docs/specs/backup/README.md)
+- [Diretivas para agentes e colaboradores](AGENTS.md)
 
-## Features
+## Desenvolvimento
 
-With ProjectX, you can:
-- **Create and monitor the progress of projects and processes:** Keep track of every step in your projects, ensuring nothing falls through the cracks.
-- **Manage financial aspects:** Register clients and assign expenses to them, maintaining a clear and organized financial overview.
-- **Intuitive interface:** User-friendly design tailored to the needs of professionals who may not be tech-savvy.
-- **Administrative dashboards:** View summaries and results with ease, getting a quick snapshot of your project's status and financial health.
-- **Reminders:** Set reminders for project deadlines and financial tasks, ensuring timely completion and better workflow management.
+O projeto usa FVM e [.fvmrc](.fvmrc) fixa Flutter 3.47.4. A versão foi validada nesta máquina; consulte [infraestrutura](docs/infra/README.md) e a [baseline](docs/specs/modernizacao/baseline-2026-11-28.md) para os comandos executados, resultados e bloqueios por plataforma. Instale FVM e os toolchains necessários para Android/iOS/Web antes de executar builds locais.
 
-ProjectX simplifies and streamlines work management, making it more efficient and accessible for autonomous professionals.
+## Direção arquitetural
 
----
+A arquitetura-alvo é MVVM por feature, com Riverpod, GoRouter e Drift + SQLite, tema claro/escuro e português/inglês. Isso é uma decisão de migração, não descrição do código já implementado. Veja [arquitetura](docs/architecture/README.md) e [ADR](docs/decisions/0001-arquitetura-alvo.md).
 
-All rights reserved.
+Todos os direitos reservados.

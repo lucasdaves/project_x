@@ -1,9 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:project_x/controller/app_controller.dart';
+import 'package:project_x/l10n/app_localizations.dart';
 import 'package:project_x/utils/app_color.dart';
 import 'package:project_x/utils/app_responsive.dart';
 import 'package:project_x/view/splash/splash_view.dart';
+
 // import 'package:project_x/view/widgets/transitions/widget_no_transition.dart';
 
 void main() async {
@@ -58,12 +60,10 @@ class _MyAppState extends State<MyApp> {
           child: child!,
         );
       },
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // Keep the legacy language until all existing screens are translated.
       locale: const Locale('pt', 'BR'),
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('pt', 'BR'),
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       home: SplashView(),
     );

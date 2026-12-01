@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:project_x/controller/finance_controller.dart';
 import 'package:project_x/controller/project_controller.dart';
 import 'package:project_x/controller/user_controller.dart';
@@ -35,7 +36,10 @@ class SystemController {
 
   //* METHODS *//
 
-  Future<bool> createSystem({required SystemLogicalModel model}) async {
+  Future<bool> createSystem({
+    required SystemLogicalModel model,
+    bool Function()? isSessionCurrent,
+  }) async {
     try {
       if (model.model?.userId == null) throw "O id do usuário é nulo";
       if (model.model == null) throw "O modelo do sistema é nulo";
@@ -43,15 +47,19 @@ class SystemController {
       Map<String, dynamic> argsA = {};
       argsA['tb_user_atr_id'] = model.model?.userId;
 
-      List<Map<String, Object?>>? mapA =
-          await methods.read(consts.system, args: argsA);
+      List<Map<String, Object?>>? mapA = await methods.read(
+        consts.system,
+        args: argsA,
+      );
 
       if (mapA != null && mapA.isNotEmpty) {
         throw "Sistema já criado para usuário";
       }
 
-      int? mapB =
-          await methods.create(consts.system, map: model.model!.toMap());
+      int? mapB = await methods.create(
+        consts.system,
+        map: model.model!.toMap(),
+      );
 
       if (mapB == null) {
         throw "Sistema não criado";
@@ -62,14 +70,18 @@ class SystemController {
       log(error.toString());
       return false;
     } finally {
-      await readSystem();
+      if (isSessionCurrent == null || isSessionCurrent()) {
+        await readSystem(isSessionCurrent: isSessionCurrent);
+      }
     }
   }
 
-  Future<bool> readSystem() async {
+  Future<bool> readSystem({bool Function()? isSessionCurrent}) async {
     try {
+      if (isSessionCurrent != null && !isSessionCurrent()) return false;
       stream.sink.add(SystemStreamModel(status: EntityStatus.Loading));
       int? userId = await UserController.instance.getUserId();
+      if (isSessionCurrent != null && !isSessionCurrent()) return false;
       if (userId == null) throw "O id do usuário é nulo";
 
       SystemStreamModel model = SystemStreamModel();
@@ -78,8 +90,11 @@ class SystemController {
       Map<String, dynamic> argsA = {};
       argsA['tb_user_atr_id'] = userId;
 
-      List<Map<String, Object?>>? mapA =
-          await methods.read(consts.system, args: argsA);
+      List<Map<String, Object?>>? mapA = await methods.read(
+        consts.system,
+        args: argsA,
+      );
+      if (isSessionCurrent != null && !isSessionCurrent()) return false;
 
       if (mapA == null || mapA.isEmpty) {
         throw "Sistema não encontrado";
@@ -97,9 +112,15 @@ class SystemController {
       log(error.toString());
       return false;
     } finally {
-      await WorkflowController.instance.readWorkflow();
-      await ProjectController.instance.readProject();
-      await FinanceController.instance.readFinance();
+      if (isSessionCurrent == null || isSessionCurrent()) {
+        await WorkflowController.instance.readWorkflow();
+        if (isSessionCurrent == null || isSessionCurrent()) {
+          await ProjectController.instance.readProject();
+        }
+        if (isSessionCurrent == null || isSessionCurrent()) {
+          await FinanceController.instance.readFinance();
+        }
+      }
     }
   }
 
@@ -117,8 +138,11 @@ class SystemController {
         model.model!.userId = userId;
         argsA['tb_user_atr_id'] = userId;
 
-        await methods.update(consts.system,
-            map: model.model!.toMap(), args: argsA);
+        await methods.update(
+          consts.system,
+          map: model.model!.toMap(),
+          args: argsA,
+        );
       }
 
       return true;
@@ -131,7 +155,10 @@ class SystemController {
   }
 
   //* MOCK *//
-  Future<void> mockSystem({required int userId}) async {
+  Future<void> mockSystem({
+    required int userId,
+    bool Function()? isSessionCurrent,
+  }) async {
     SystemLogicalModel model = SystemLogicalModel(
       model: SystemDatabaseModel(
         userId: userId,
@@ -139,6 +166,6 @@ class SystemController {
         workflowReminderDate: "15",
       ),
     );
-    await createSystem(model: model);
+    await createSystem(model: model, isSessionCurrent: isSessionCurrent);
   }
 }

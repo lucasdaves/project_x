@@ -1581,8 +1581,6 @@ class _EntityFormViewState extends State<EntityFormView> {
       case EntityOperation.Delete:
         operationText = "Deletar";
         break;
-      default:
-        throw Exception("Operação não suportada");
     }
     return "$operationText ${getTitle()}";
   }
@@ -1630,8 +1628,6 @@ class _EntityFormViewState extends State<EntityFormView> {
         ];
       case EntityOperation.Delete:
         break;
-      default:
-        throw Exception("Operação não suportada");
     }
     return cards;
   }
@@ -1646,8 +1642,6 @@ class _EntityFormViewState extends State<EntityFormView> {
         return "Atualizar";
       case EntityOperation.Delete:
         return "Deletar";
-      default:
-        throw Exception("Operação não suportada");
     }
   }
 
@@ -1661,8 +1655,6 @@ class _EntityFormViewState extends State<EntityFormView> {
         return Icons.update;
       case EntityOperation.Delete:
         return Icons.delete;
-      default:
-        throw Exception("Operação não suportada");
     }
   }
 
